@@ -30,9 +30,7 @@ If the clean ZIP asset is not yet visible, open the [v1.0.0 release page](https:
 
 ### Step 2. Make sure Skills are enabled in Claude
 
-In Claude, open **Settings → Capabilities** and enable **Code execution and file creation** (the wording may vary as Claude updates its settings).
-
-For Team or Enterprise workspaces, an organisation owner may need to enable Skills and the required capabilities in organisation settings.
+In Claude, open **Settings → Capabilities** and enable **Code execution and file creation**. In the updated Settings layout, this may be labelled **Create and edit files**. Claude Skills are available on Free, Pro, Max, Ultra, Team, and Enterprise plans, but require code execution to be enabled. For Team and Enterprise workspaces, an organisation owner may need to enable Skills and code execution in organisation settings.
 
 ### Step 3. Upload the ZIP
 
