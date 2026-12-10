@@ -1,6 +1,6 @@
 ---
 name: portfolio-reviewer
-description: Reviews design portfolios and case studies for role fit, product thinking, craft, ownership, evidence, and storytelling. Use for portfolio audits, hiring assessments, case-study critiques, and job-description reviews.
+description: Reviews design portfolios and case studies for role fit, product thinking, craft, ownership, evidence, and storytelling. Use for portfolio audits, hiring assessments, and job-description reviews.
 metadata:
   version: "1.0.0"
   author: "Portfolio Reviewer contributors"
