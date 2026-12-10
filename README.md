@@ -14,8 +14,6 @@ An AI skill is a reusable set of instructions and supporting files that teaches 
 
 ## Start here — no coding required
 
-<box-not-available>
-</box-not-available>
 
 1. **[Read the beginner-friendly installation guide](docs/INSTALLATION.md).** Choose the AI tool you already use.
 2. **[Follow your first review walkthrough](docs/FIRST-REVIEW.md).** You only need your portfolio URL and the role you are targeting.
