@@ -1,0 +1,36 @@
+name: Package Agent Skill Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  package-skill:
+    name: Build and attach the installable skill ZIP
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the released version
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+
+      - name: Package the skill and its references
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          mkdir -p build/portfolio-reviewer
+          cp SKILL.md build/portfolio-reviewer/SKILL.md
+          cp -R references build/portfolio-reviewer/references
+          cd build
+          zip -r "${GITHUB_WORKSPACE}/portfolio-reviewer-${RELEASE_TAG}.zip" portfolio-reviewer
+
+      - name: Attach ZIP to the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          gh release upload "${RELEASE_TAG}" "${GITHUB_WORKSPACE}/portfolio-reviewer-${RELEASE_TAG}.zip" --clobber
