@@ -19,10 +19,11 @@ An AI skill is a reusable set of instructions and supporting files that teaches 
 2. **[Follow your first review walkthrough](docs/FIRST-REVIEW.md).** You only need your portfolio URL and the role you are targeting.
 3. **[Copy a ready-made prompt](docs/PROMPTS.md).** Ask for a quick screening, full audit, job-fit review, or case-study critique.
 4. **[Check the FAQ](docs/FAQ.md)** if you have questions about scores, evidence, privacy, or supported tools.
+5. **[Read the privacy guide](docs/PRIVACY.md)** before sharing confidential or sensitive work.
 
-**[Get the latest release](https://github.com/BlueSkiez-dev/design-portfolio-reviewer/releases/latest)** · **[Download the v1.0.0 ZIP](https://github.com/BlueSkiez-dev/design-portfolio-reviewer/archive/refs/tags/v1.0.0.zip)**
+**[Get the latest release](https://github.com/BlueSkiez-dev/design-portfolio-reviewer/releases/latest)** · **[Download the clean v1.0.0 skill ZIP](https://github.com/BlueSkiez-dev/design-portfolio-reviewer/releases/download/v1.0.0/portfolio-reviewer-v1.0.0.zip)**
 
-> The versioned ZIP link becomes available once the v1.0.0 GitHub Release and tag have been published.
+> Publish the v1.0.0 release first. A GitHub Actions workflow then builds a clean ZIP containing the skill instructions and references, and attaches it to the release.
 
 ## What it reviews
 
@@ -119,6 +120,7 @@ design-portfolio-reviewer/
     ├── FIRST-REVIEW.md
     ├── PROMPTS.md
     ├── FAQ.md
+    ├── PRIVACY.md
     └── RELEASE-NOTES-v1.0.0.md
 ```
 
