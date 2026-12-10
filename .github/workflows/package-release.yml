@@ -1,36 +1,77 @@
-name: Package Agent Skill Release
+name: Publish Portfolio Reviewer Release
 
 on:
-  release:
-    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: "Version tag to publish (for example v1.0.0)"
+        required: true
+        type: string
+        default: "v1.0.0"
+      notes_file:
+        description: "Markdown file containing the release notes"
+        required: true
+        type: string
+        default: "docs/RELEASE-NOTES-v1.0.0.md"
 
 permissions:
   contents: write
 
 jobs:
-  package-skill:
-    name: Build and attach the installable skill ZIP
+  publish-release:
+    name: Create GitHub Release and package the skill
     runs-on: ubuntu-latest
     steps:
-      - name: Check out the released version
+      - name: Check out the selected branch
         uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.release.tag_name }}
 
-      - name: Package the skill and its references
+      - name: Validate release inputs
         env:
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_TAG: ${{ inputs.tag_name }}
+          NOTES_FILE: ${{ inputs.notes_file }}
         run: |
           set -euo pipefail
+          if [[ ! "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Tag must use semantic version format such as v1.0.0"
+            exit 1
+          fi
+          test -f "$NOTES_FILE"
+          test -f SKILL.md
+          test -d references
+          grep -q '^name: portfolio-reviewer$' SKILL.md
+
+      - name: Create the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag_name }}
+          NOTES_FILE: ${{ inputs.notes_file }}
+        run: |
+          set -euo pipefail
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "Release $RELEASE_TAG already exists. The release will be retained and its ZIP updated."
+          else
+            gh release create "$RELEASE_TAG" \
+              --target "$GITHUB_SHA" \
+              --title "Portfolio Reviewer $RELEASE_TAG" \
+              --notes-file "$NOTES_FILE"
+          fi
+
+      - name: Package only the installable skill files
+        env:
+          RELEASE_TAG: ${{ inputs.tag_name }}
+        run: |
+          set -euo pipefail
+          rm -rf build
           mkdir -p build/portfolio-reviewer
           cp SKILL.md build/portfolio-reviewer/SKILL.md
           cp -R references build/portfolio-reviewer/references
           cd build
           zip -r "${GITHUB_WORKSPACE}/portfolio-reviewer-${RELEASE_TAG}.zip" portfolio-reviewer
+          unzip -l "${GITHUB_WORKSPACE}/portfolio-reviewer-${RELEASE_TAG}.zip"
 
-      - name: Attach ZIP to the GitHub Release
+      - name: Attach the installable ZIP to the release
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_TAG: ${{ inputs.tag_name }}
         run: |
-          gh release upload "${RELEASE_TAG}" "${GITHUB_WORKSPACE}/portfolio-reviewer-${RELEASE_TAG}.zip" --clobber
+          gh release upload "$RELEASE_TAG" "${GITHUB_WORKSPACE}/portfolio-reviewer-${RELEASE_TAG}.zip" --clobber
