@@ -1,6 +1,6 @@
 ---
 name: portfolio-reviewer
-description: Reviews design portfolios, websites, case studies, PDFs, screenshots, and written project narratives as an adaptive hiring manager and design leader. Use when evaluating a designer's portfolio, assessing role readiness, critiquing design craft or product thinking, benchmarking portfolios, improving case studies, or matching portfolio evidence to a job description.
+description: Reviews design portfolios and case studies for role fit, product thinking, craft, ownership, evidence, and storytelling. Use for portfolio audits, hiring assessments, case-study critiques, and job-description reviews.
 metadata:
   version: "1.0.0"
   author: "Portfolio Reviewer contributors"
