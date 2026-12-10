@@ -22,11 +22,11 @@ This is the easiest route for designers who use Claude in a browser.
 
 After the v1.0.0 release is published, download the versioned ZIP:
 
-**[Download Portfolio Reviewer v1.0.0](https://github.com/BlueSkiez-dev/design-portfolio-reviewer/archive/refs/tags/v1.0.0.zip)**
+**[Download the clean Portfolio Reviewer v1.0.0 skill ZIP](https://github.com/BlueSkiez-dev/design-portfolio-reviewer/releases/download/v1.0.0/portfolio-reviewer-v1.0.0.zip)**
 
-The ZIP contains the skill folder, its main `SKILL.md` instructions, and the supporting reference documents.
+The release ZIP is packaged specifically for skill upload. It contains one `portfolio-reviewer` folder with `SKILL.md` and the supporting `references/` folder—nothing else is needed.
 
-If the release has not been published yet, use the repository's green **Code** button and select **Download ZIP**. That downloads the current main branch rather than a version-pinned release.
+If the clean ZIP asset is not yet visible, open the [v1.0.0 release page](https://github.com/BlueSkiez-dev/design-portfolio-reviewer/releases/tag/v1.0.0) and use GitHub's automatically generated **Source code (zip)** download as a fallback. If the release has not been published yet, use the repository's green **Code** button and select **Download ZIP**; that downloads the current main branch rather than a pinned release.
 
 ### Step 2. Make sure Skills are enabled in Claude
 
