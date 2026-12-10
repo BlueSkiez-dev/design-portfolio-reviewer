@@ -18,8 +18,9 @@ An AI skill is a reusable set of instructions and supporting files that teaches 
 1. **[Read the beginner-friendly installation guide](docs/INSTALLATION.md).** Choose the AI tool you already use.
 2. **[Follow your first review walkthrough](docs/FIRST-REVIEW.md).** You only need your portfolio URL and the role you are targeting.
 3. **[Copy a ready-made prompt](docs/PROMPTS.md).** Ask for a quick screening, full audit, job-fit review, or case-study critique.
-4. **[Check the FAQ](docs/FAQ.md)** if you have questions about scores, evidence, privacy, or supported tools.
-5. **[Read the privacy guide](docs/PRIVACY.md)** before sharing confidential or sensitive work.
+4. **[See a sample review](docs/SAMPLE-REVIEW.md)** to understand the report you will receive.
+5. **[Check the FAQ](docs/FAQ.md)** if you have questions about scores, evidence, privacy, or supported tools.
+6. **[Read the privacy guide](docs/PRIVACY.md)** before sharing confidential or sensitive work.
 
 **[Get the latest release](https://github.com/BlueSkiez-dev/design-portfolio-reviewer/releases/latest)** · **[Download the clean v1.0.0 skill ZIP](https://github.com/BlueSkiez-dev/design-portfolio-reviewer/releases/download/v1.0.0/portfolio-reviewer-v1.0.0.zip)**
 
@@ -92,6 +93,14 @@ Once the skill is installed or its files are loaded into your AI assistant, copy
 
 For more options, see **[Copy-and-paste prompts](docs/PROMPTS.md)**.
 
+## See what a review looks like
+
+The [sample assessment](docs/SAMPLE-REVIEW.md) walks through a fictional Senior Product Designer portfolio, including the executive verdict, scorecard, evidence audit, case-study critique, and improvement roadmap. All candidate details and metrics in that example are invented and clearly labelled as illustrative.
+
+## Quality checks
+
+We maintain an [evaluation suite](evals/README.md) with eight fictional scenarios covering junior designers, senior designers, design engineers, confidential work, claimed metrics, inaccessible pages, and staff-level influence. These are regression tests for reviewers and contributors; they are not claimed to have passed until actually run and recorded.
+
 ## For coding-agent users
 
 If you already use Claude Code, OpenAI Codex, or Cursor, you can install a version-pinned copy using the Vercel Skills CLI. This option requires Node.js 22.20 or later.
@@ -121,7 +130,12 @@ design-portfolio-reviewer/
     ├── PROMPTS.md
     ├── FAQ.md
     ├── PRIVACY.md
+    ├── SAMPLE-REVIEW.md
     └── RELEASE-NOTES-v1.0.0.md
+├── evals/
+│   ├── README.md
+│   ├── TEST-CASES.md
+│   └── SCORING-RUBRIC.md
 ```
 
 - `SKILL.md` — core reviewer instructions and workflow.
@@ -142,6 +156,6 @@ Suggestions and improvements are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Version and licence
 
-Current version: **1.0.0**. See [CHANGELOG.md](CHANGELOG.md) and [v1.0.0 release notes](docs/RELEASE-NOTES-v1.0.0.md).
+Current version: **1.0.0**. See [CHANGELOG.md](CHANGELOG.md) and [v1.0.0 release notes](docs/RELEASE-NOTES-v1.0.0.md). To publish the release, open the [Publish Portfolio Reviewer Release workflow](https://github.com/BlueSkiez-dev/design-portfolio-reviewer/actions/workflows/package-release.yml), select **Run workflow**, keep the default `v1.0.0` tag and release-notes file, and run it from `main`. The workflow creates the GitHub Release and attaches a clean skill ZIP.
 
 Licensed under the [MIT License](LICENSE).
